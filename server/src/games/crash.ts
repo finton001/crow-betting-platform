@@ -8,6 +8,7 @@ interface CrashRound {
   serverSeed: string;
   hash: string;
   bustAt: number;
+  endsAt?: number;
 }
 
 interface CrashEntry {
@@ -45,17 +46,20 @@ export class CrashGame extends EventEmitter {
         cashedAt: p.cashedAt,
       })),
       history: this.history.slice(0, 20),
+      endsAt: this.state === 'betting' ? this.round?.endsAt : undefined,
     };
   }
 
   private _beginBetting(): void {
     this.nonce += 1;
     const { serverSeed, hash } = newServerSeed();
+    const endsAt = Date.now() + 5000;
     this.round = {
       id: `crash-${this.nonce}`,
       serverSeed,
       hash,
       bustAt: crashPoint(serverSeed, this.clientSeed, this.nonce),
+      endsAt,
     };
     this.state = 'betting';
     this.multiplier = 1.0;

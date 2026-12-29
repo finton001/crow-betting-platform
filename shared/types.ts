@@ -157,6 +157,7 @@ export interface CrashSnapshot {
   players: CrashPlayer[];
   history: CrashHistory[];
   bust?: number;
+  endsAt?: number;
 }
 
 export interface RouletteSlot {

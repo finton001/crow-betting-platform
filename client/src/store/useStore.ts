@@ -46,13 +46,23 @@ export const useStore = create<StoreState>((set, get) => ({
         set({ user, loading: false });
         return;
       }
-    } catch {
+      // Auto guest-login for the demo.
+      const { token, user } = await api.guest();
+      setToken(token);
+      set({ user, loading: false });
+    } catch (err) {
       setToken(null);
+      try {
+        const { token, user } = await api.guest();
+        setToken(token);
+        set({ user, loading: false, toast: { message: 'Signed in as guest (demo mode).', kind: 'info', id: Math.random() } });
+        setTimeout(() => set({ toast: null }), 3200);
+      } catch {
+        const message = err instanceof Error ? err.message : 'Failed to initialize session';
+        set({ loading: false, toast: { message, kind: 'error', id: Math.random() } });
+        setTimeout(() => set({ toast: null }), 3200);
+      }
     }
-    // Auto guest-login for the demo.
-    const { token, user } = await api.guest();
-    setToken(token);
-    set({ user, loading: false });
   },
 
   setUser: (user) => set({ user }),

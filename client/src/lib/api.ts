@@ -68,6 +68,9 @@ export const api = {
   bonuses: () => request<{ bonuses: Bonus[] }>('/bonus'),
   claimBonus: (id: string) => request<{ bonus: Bonus; reward: number; balance: number }>(`/bonus/${id}/claim`, { method: 'POST' }),
   // Realtime game actions
+  crashState: () => request<CrashSnapshot>('/games/crash/state'),
+  rouletteState: () => request<RouletteSnapshot>('/games/roulette/state'),
+  jackpotState: () => request<JackpotSnapshot>('/games/jackpot/state'),
   crashBet: (wager: number, autoCashout: number | null) =>
     request<CrashSnapshot>('/games/crash/bet', { method: 'POST', body: { wager, autoCashout } }),
   crashCashout: () => request<{ multiplier: number; payout: number; balance: number }>('/games/crash/cashout', { method: 'POST' }),

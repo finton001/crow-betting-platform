@@ -19,6 +19,7 @@ const NAV: NavItem[] = [
   { to: '/crash', label: 'Crash', icon: Icon.Crash, accent: 'text-neon-purple' },
   { to: '/roulette', label: 'X-Roulette', icon: Icon.Roulette, accent: 'text-neon-green' },
   { to: '/jackpot', label: 'Jackpot', icon: Icon.Jackpot, accent: 'text-neon-gold' },
+  { to: '/casino/dice', label: 'Dice', icon: Icon.Dice, accent: 'text-neon-cyan' },
   { to: '/bonus', label: 'Rewards', icon: Icon.Gift, accent: 'text-neon-pink' },
 ];
 
@@ -63,7 +64,7 @@ export default function Sidebar({ open }: { open?: boolean }) {
           <Icon.Shield className="h-4 w-4 text-neon-green" /> Provably Fair
         </div>
         <p className="text-xs leading-relaxed text-slate-400">
-          Every Crash, Roulette &amp; Jackpot round is verifiable with SHA-256 seed commitments.
+          Every Crash, Roulette, Jackpot &amp; Dice result is verifiable with SHA-256 seed commitments.
         </p>
       </div>
 

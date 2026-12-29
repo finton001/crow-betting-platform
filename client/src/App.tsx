@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useStore } from './store/useStore';
 
@@ -18,6 +18,17 @@ import Roulette from './pages/Roulette';
 import Jackpot from './pages/Jackpot';
 import Bonus from './pages/Bonus';
 import Dice from './pages/Dice';
+
+function NotFound() {
+  return (
+    <div className="panel mx-auto max-w-xl p-8 text-center">
+      <div className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">404</div>
+      <h1 className="mt-2 text-2xl font-extrabold text-white">Page not found</h1>
+      <p className="mt-2 text-sm text-slate-400">The page you requested does not exist or was moved.</p>
+      <Link to="/" className="btn-primary mt-6 inline-flex">Go home</Link>
+    </div>
+  );
+}
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -39,6 +50,7 @@ function AnimatedRoutes() {
           <Route path="/roulette" element={<Roulette />} />
           <Route path="/jackpot" element={<Jackpot />} />
           <Route path="/bonus" element={<Bonus />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>
     </AnimatePresence>

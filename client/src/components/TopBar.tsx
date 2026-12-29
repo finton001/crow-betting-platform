@@ -1,9 +1,18 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useStore } from '../store/useStore';
 import { Icon } from './Icons';
 import AnimatedNumber from './AnimatedNumber';
 
 export default function TopBar() {
   const { user, notify } = useStore();
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+
+  const goSearch = () => {
+    const q = query.trim();
+    navigate(q ? `/sports?q=${encodeURIComponent(q)}` : '/sports');
+  };
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-white/5 bg-ink-950/70 px-4 backdrop-blur-xl lg:px-6">
@@ -15,7 +24,13 @@ export default function TopBar() {
       <div className="relative hidden flex-1 max-w-md md:block">
         <Icon.Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
         <input
-          placeholder="Search games, teams, markets…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') goSearch();
+          }}
+          placeholder="Search sports markets..."
+          aria-label="Search sports"
           className="w-full rounded-xl border border-white/5 bg-ink-800/80 py-2.5 pl-10 pr-4 text-sm text-slate-200 outline-none transition-colors placeholder:text-slate-500 focus:border-neon-gold/50 focus:bg-ink-800"
         />
       </div>
@@ -30,8 +45,12 @@ export default function TopBar() {
             <div className="text-[10px] uppercase tracking-wide text-slate-500">credits</div>
           </div>
         </div>
-        <button className="btn-green hidden sm:inline-flex" onClick={() => notify('Demo wallet — deposits are simulated 💸', 'success')}>
-          <Icon.Plus className="h-4 w-4" /> Deposit
+        <button
+          className="btn-green hidden sm:inline-flex"
+          onClick={() => notify('Demo wallet: deposits are simulated (no real money).', 'info')}
+          title="Demo only"
+        >
+          <Icon.Plus className="h-4 w-4" /> Deposit (Demo)
         </button>
         <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-ink-800/80 py-1.5 pl-1.5 pr-3">
           <div className="relative grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-neon-cyan to-neon-gold text-sm font-bold text-ink-950">
